@@ -69,7 +69,7 @@
   .chip[aria-pressed="true"]{ background:var(--green-dim); border-color:var(--green); color:#7ee787; }
   .chip[aria-pressed="true"] .n{ color:#56d364; }
   .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
-  .dot.learn{ background:var(--blue); } .dot.list{ background:var(--purple); } .dot.tool{ background:var(--amber); } .dot.media{ background:#f778ba; }
+  .dot.learn{ background:var(--blue); } .dot.list{ background:var(--purple); } .dot.tool{ background:var(--amber); } .dot.media{ background:#f778ba; } .dot.vpn{ background:#39c5cf; }
 
   .meta{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin:18px 2px 12px; }
   .meta .count{ font-size:14px; color:var(--muted); }
@@ -147,26 +147,27 @@
 <main class="wrap">
   <p class="eyebrow">github trending picks</p>
   <h1>GitHub 好工具榜</h1>
-  <p class="lede">精选 GitHub 上 <strong>24 个 star 较高的好用工具和资源</strong>：学编程、找清单、装工具、玩媒体，一页看完。点任意一条，就能打开它在 GitHub 上的主页。</p>
+  <p class="lede">精选 GitHub 上 <strong>32 个 star 较高的好用工具和资源</strong>：学编程、找清单、装工具、玩媒体、VPN 工具，一页看完。点任意一条，就能打开它在 GitHub 上的主页。</p>
 
   <div class="stats" aria-label="榜单概览">
-    <div class="stat"><b>24</b><span>上榜项目</span></div>
+    <div class="stat"><b>32</b><span>上榜项目</span></div>
     <div class="stat"><b>57.1 万</b><span>最高 star 数</span></div>
-    <div class="stat"><b>4 类</b><span>学习 · 清单 · 工具 · 媒体</span></div>
+    <div class="stat"><b>5 类</b><span>学习 · 清单 · 工具 · 媒体 · VPN</span></div>
   </div>
 
   <div class="toolbar">
     <div class="search" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="搜名字或用途，如：视频、Python、白板…" aria-label="搜索项目" autocomplete="off" />
+      <input id="q" type="search" placeholder="搜名字或用途，如：视频、Python、白板、VPN…" aria-label="搜索项目" autocomplete="off" />
       <button class="clear" id="clearBtn" type="button" aria-label="清除搜索">×</button>
     </div>
     <div class="filters" role="group" aria-label="按分类筛选">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">全部 <span class="n">24</span></button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">全部 <span class="n">32</span></button>
       <button class="chip" type="button" data-cat="学习资源" aria-pressed="false"><span class="dot learn"></span>学习资源 <span class="n">5</span></button>
       <button class="chip" type="button" data-cat="资源清单" aria-pressed="false"><span class="dot list"></span>资源清单 <span class="n">5</span></button>
       <button class="chip" type="button" data-cat="好用工具" aria-pressed="false"><span class="dot tool"></span>好用工具 <span class="n">6</span></button>
       <button class="chip" type="button" data-cat="媒体工具" aria-pressed="false"><span class="dot media"></span>媒体工具 <span class="n">8</span></button>
+      <button class="chip" type="button" data-cat="VPN 工具" aria-pressed="false"><span class="dot vpn"></span>VPN 工具 <span class="n">8</span></button>
     </div>
   </div>
 
@@ -179,7 +180,7 @@
 
   <div class="empty" id="empty">
     <p>没有找到匹配的项目，换个关键词试试。</p>
-    <button type="button" id="resetBtn">看全部 24 个</button>
+    <button type="button" id="resetBtn">看全部 32 个</button>
   </div>
 
   <section class="guide">
@@ -203,6 +204,7 @@
 
   <footer>
     star（星标）是 GitHub 用户给项目的收藏数，越多通常说明用的人越多、越受欢迎，但不等于最适合你。打开项目后，先看它的说明（README）和最近更新时间再决定要不要用。<br>
+    VPN 工具这类是开源客户端/核心，通常需要自己的服务器或订阅才能使用。<br>
     数据来源：<a href="https://github.com" target="_blank" rel="noopener">github.com</a> 各项目主页，2026 年 12 月 22 日查询。
   </footer>
 </main>
@@ -223,16 +225,24 @@
     { owner:"n8n-io", repo:"n8n", stars:214970, cat:"好用工具", dot:"tool", desc:"自动化工作流平台，把重复操作串起来自动跑。" },
     { owner:"microsoft", repo:"vscode", stars:194651, cat:"好用工具", dot:"tool", desc:"代码编辑器，写代码最常用的工具之一。" },
     { owner:"ollama", repo:"ollama", stars:191048, cat:"好用工具", dot:"tool", desc:"在自己电脑上本地运行大模型。" },
+    { owner:"clash-verge-rev", repo:"clash-verge-rev", stars:166734, cat:"VPN 工具", dot:"vpn", desc:"桌面端代理客户端，Windows、macOS、Linux 都能用。" },
     { owner:"excalidraw", repo:"excalidraw", stars:137879, cat:"好用工具", dot:"tool", desc:"手绘风白板，画流程图和草图很顺手。" },
     { owner:"immich-app", repo:"immich", stars:123562, cat:"好用工具", dot:"tool", desc:"自建照片视频管理，像自己的云相册。" },
     { owner:"obsproject", repo:"obs-studio", stars:81464, cat:"媒体工具", dot:"media", desc:"直播和录屏软件。" },
     { owner:"FFmpeg", repo:"FFmpeg", stars:70153, cat:"媒体工具", dot:"media", desc:"音视频处理核心工具，格式转换、剪辑、压缩都靠它。" },
+    { owner:"2dust", repo:"v2rayNG", stars:68237, cat:"VPN 工具", dot:"vpn", desc:"安卓端 V2Ray/Xray 客户端。" },
     { owner:"jellyfin", repo:"jellyfin", stars:60800, cat:"媒体工具", dot:"media", desc:"自建影音服务器，像自己的私人影院。" },
     { owner:"mifi", repo:"lossless-cut", stars:47426, cat:"媒体工具", dot:"media", desc:"无损剪切音视频，不重新编码，速度快。" },
+    { owner:"XTLS", repo:"Xray-core", stars:43627, cat:"VPN 工具", dot:"vpn", desc:"Xray 代理核心，支持多种协议。" },
+    { owner:"SagerNet", repo:"sing-box", stars:41192, cat:"VPN 工具", dot:"vpn", desc:"通用代理平台核心。" },
     { owner:"mpv-player", repo:"mpv", stars:38725, cat:"媒体工具", dot:"media", desc:"轻量强大的视频播放器。" },
+    { owner:"hiddify", repo:"hiddify-app", stars:35303, cat:"VPN 工具", dot:"vpn", desc:"多平台代理客户端，开源无广告。" },
+    { owner:"v2fly", repo:"v2ray-core", stars:34872, cat:"VPN 工具", dot:"vpn", desc:"V2Ray 代理核心。" },
     { owner:"HandBrake", repo:"HandBrake", stars:25494, cat:"媒体工具", dot:"media", desc:"视频转码压缩工具。" },
     { owner:"blender", repo:"blender", stars:24133, cat:"媒体工具", dot:"media", desc:"3D 建模和动画制作。" },
-    { owner:"mikf", repo:"gallery-dl", stars:20968, cat:"媒体工具", dot:"media", desc:"批量下载图片图库。" }
+    { owner:"MatsuriDayo", repo:"NekoBoxForAndroid", stars:23756, cat:"VPN 工具", dot:"vpn", desc:"安卓端通用代理工具箱。" },
+    { owner:"mikf", repo:"gallery-dl", stars:20968, cat:"媒体工具", dot:"media", desc:"批量下载图片图库。" },
+    { owner:"OpenVPN", repo:"openvpn", stars:15022, cat:"VPN 工具", dot:"vpn", desc:"经典开源 VPN。" }
   ];
 
   var MAX = DATA[0].stars;
