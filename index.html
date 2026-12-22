@@ -37,6 +37,44 @@
   .stat span{ color:var(--muted); font-size:13px; }
   @media (max-width:520px){ .stat{ padding:12px; } .stat b{ font-size:19px; } .stat span{ font-size:12px; } }
 
+  /* 本周热门周榜 */
+  .weekly{ margin:0 0 30px; }
+  .weekly-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:0 2px 12px; }
+  .weekly-head h2{ margin:0; font-size:21px; }
+  .weekly-head h2 .flame{ color:var(--amber); }
+  .weekly-head p{ margin:0; color:var(--faint); font-size:13px; }
+  ol.weekly-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .w-item{
+    display:flex; gap:12px; align-items:flex-start; height:100%;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px; text-decoration:none; transition:border-color .15s ease, background .15s ease;
+  }
+  .w-item:hover,.w-item:focus-visible{ border-color:var(--line2); background:var(--panel2); outline:none; }
+  .w-item:focus-visible{ box-shadow:0 0 0 3px rgba(88,166,255,.35); }
+  .w-rank{
+    flex:none; width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:15px; font-weight:700;
+    background:#1a222d; color:var(--muted); border:1px solid var(--line); font-variant-numeric:tabular-nums;
+  }
+  .w-item.top1 .w-rank{ background:#3a2d08; color:#f0c94f; border-color:#6b5510; }
+  .w-item.top2 .w-rank{ background:#262c34; color:#d7dee8; border-color:#46525f; }
+  .w-item.top3 .w-rank{ background:#35200f; color:#e8a06a; border-color:#63401d; }
+  .w-body{ flex:1; min-width:0; }
+  .w-repo{
+    display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:15px; font-weight:600; color:var(--blue); word-break:break-all; line-height:1.35;
+  }
+  .w-repo .owner{ color:var(--muted); font-weight:400; }
+  .w-desc{ display:block; margin:4px 0 8px; color:#c3cedb; font-size:14px; }
+  .w-stars{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13.5px; color:var(--amber); font-variant-numeric:tabular-nums; }
+  .w-stars .exact{ color:var(--muted); }
+  .w-new{
+    font-style:normal; font-size:12px; font-weight:600; color:#7ee787;
+    background:var(--green-dim); border:1px solid #1f5c2e; border-radius:999px; padding:1px 8px; white-space:nowrap;
+  }
+  @media (max-width:680px){ ol.weekly-grid{ grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce){ .w-item{ transition:none; } }
+
   /* 搜索与筛选（吸顶） */
   .toolbar{
     position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--bg) 92%, transparent);
@@ -147,13 +185,32 @@
 <main class="wrap">
   <p class="eyebrow">github trending picks</p>
   <h1>GitHub 好工具榜</h1>
-  <p class="lede">精选 GitHub 上 <strong>32 个 star 较高的好用工具和资源</strong>：学编程、找清单、装工具、玩媒体、VPN 工具，一页看完。点任意一条，就能打开它在 GitHub 上的主页。</p>
+  <p class="lede">精选 GitHub 上 <strong>32 个 star 较高的好用工具和资源</strong>：学编程、找清单、装工具、玩媒体、VPN 工具，还有本周热门周榜，一页看完。点任意一条，就能打开它在 GitHub 上的主页。</p>
 
   <div class="stats" aria-label="榜单概览">
     <div class="stat"><b>32</b><span>上榜项目</span></div>
     <div class="stat"><b>57.1 万</b><span>最高 star 数</span></div>
     <div class="stat"><b>5 类</b><span>学习 · 清单 · 工具 · 媒体 · VPN</span></div>
   </div>
+
+  <section class="weekly" aria-label="本周热门周榜">
+    <div class="weekly-head">
+      <h2><span class="flame" aria-hidden="true">▲</span> 本周热门 · 数据查于 12月22日</h2>
+      <p>GitHub 本周趋势榜，按趋势顺序排列，不按总 star 数重排</p>
+    </div>
+    <ol class="weekly-grid">
+      <li><a class="w-item top1" href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener" aria-label="周榜第 1 名 Leonxlnx/cinetic，用代码做电影感发布视频和动效，在 GitHub 打开"><span class="w-rank">1</span><span class="w-body"><span class="w-repo"><span class="owner">Leonxlnx / </span>cinetic</span><span class="w-desc">用代码做电影感发布视频和动效。</span><span class="w-stars">★ <span class="exact">10,014</span><em class="w-new">本周新增 6,203 star</em></span></span></a></li>
+      <li><a class="w-item top2" href="https://github.com/openai/plugins" target="_blank" rel="noopener" aria-label="周榜第 2 名 openai/plugins，OpenAI 官方插件，在 GitHub 打开"><span class="w-rank">2</span><span class="w-body"><span class="w-repo"><span class="owner">openai / </span>plugins</span><span class="w-desc">OpenAI 官方插件。</span><span class="w-stars">★ <span class="exact">12,745</span></span></span></a></li>
+      <li><a class="w-item top3" href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener" aria-label="周榜第 3 名 shanraisshan/claude-code-best-practice，Claude Code 最佳实践，在 GitHub 打开"><span class="w-rank">3</span><span class="w-body"><span class="w-repo"><span class="owner">shanraisshan / </span>claude-code-best-practice</span><span class="w-desc">Claude Code 最佳实践。</span><span class="w-stars">★ <span class="exact">75,048</span></span></span></a></li>
+      <li><a class="w-item" href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener" aria-label="周榜第 4 名 deepseek-ai/3FS，DeepSeek 高性能分布式文件系统，在 GitHub 打开"><span class="w-rank">4</span><span class="w-body"><span class="w-repo"><span class="owner">deepseek-ai / </span>3FS</span><span class="w-desc">DeepSeek 高性能分布式文件系统。</span><span class="w-stars">★ <span class="exact">11,980</span></span></span></a></li>
+      <li><a class="w-item" href="https://github.com/danieldaeschle/rusty-teams" target="_blank" rel="noopener" aria-label="周榜第 5 名 danieldaeschle/rusty-teams，快速的 Teams 聊天客户端，在 GitHub 打开"><span class="w-rank">5</span><span class="w-body"><span class="w-repo"><span class="owner">danieldaeschle / </span>rusty-teams</span><span class="w-desc">快速的 Teams 聊天客户端。</span><span class="w-stars">★ <span class="exact">3,717</span></span></span></a></li>
+      <li><a class="w-item" href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener" aria-label="周榜第 6 名 Ray-lea/Argus，现代 Windows 任务管理器，在 GitHub 打开"><span class="w-rank">6</span><span class="w-body"><span class="w-repo"><span class="owner">Ray-lea / </span>Argus</span><span class="w-desc">现代 Windows 任务管理器。</span><span class="w-stars">★ <span class="exact">32,474</span></span></span></a></li>
+      <li><a class="w-item" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener" aria-label="周榜第 7 名 google-gemini/gemini-skills，Gemini API 技能包，在 GitHub 打开"><span class="w-rank">7</span><span class="w-body"><span class="w-repo"><span class="owner">google-gemini / </span>gemini-skills</span><span class="w-desc">Gemini API 技能包。</span><span class="w-stars">★ <span class="exact">7,705</span></span></span></a></li>
+      <li><a class="w-item" href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener" aria-label="周榜第 8 名 fastrepl/anarlog，本地优先的 AI 会议笔记，在 GitHub 打开"><span class="w-rank">8</span><span class="w-body"><span class="w-repo"><span class="owner">fastrepl / </span>anarlog</span><span class="w-desc">本地优先的 AI 会议笔记。</span><span class="w-stars">★ <span class="exact">13,017</span></span></span></a></li>
+      <li><a class="w-item" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener" aria-label="周榜第 9 名 sickn33/agentic-awesome-skills，AI 编程助手技能合集，在 GitHub 打开"><span class="w-rank">9</span><span class="w-body"><span class="w-repo"><span class="owner">sickn33 / </span>agentic-awesome-skills</span><span class="w-desc">AI 编程助手技能合集。</span><span class="w-stars">★ <span class="exact">54,078</span></span></span></a></li>
+      <li><a class="w-item" href="https://github.com/commaai/openpilot" target="_blank" rel="noopener" aria-label="周榜第 10 名 commaai/openpilot，开源驾驶辅助系统，在 GitHub 打开"><span class="w-rank">10</span><span class="w-body"><span class="w-repo"><span class="owner">commaai / </span>openpilot</span><span class="w-desc">开源驾驶辅助系统。</span><span class="w-stars">★ <span class="exact">66,522</span></span></span></a></li>
+    </ol>
+  </section>
 
   <div class="toolbar">
     <div class="search" id="searchBox">
