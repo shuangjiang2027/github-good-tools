@@ -37,6 +37,47 @@
   .stat span{ color:var(--muted); font-size:13px; }
   @media (max-width:520px){ .stat{ padding:12px; } .stat b{ font-size:19px; } .stat span{ font-size:12px; } }
 
+  /* 收藏 */
+  .fav-btn{
+    flex:none; width:44px; height:44px; margin:-6px -4px 0 0; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    background:transparent; border:0; border-radius:10px; cursor:pointer; color:var(--faint);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fav-btn svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; pointer-events:none; }
+  .fav-btn:hover{ color:var(--amber); background:rgba(227,179,65,.10); }
+  .fav-btn:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(88,166,255,.35); }
+  .fav-btn.is-fav{ color:var(--amber); }
+  .fav-btn.is-fav svg{ fill:currentColor; }
+
+  .favorites{ margin:0 0 30px; }
+  .favorites[hidden]{ display:none; }
+  .fav-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:0 2px 12px; }
+  .fav-head h2{ margin:0; font-size:21px; display:flex; align-items:center; gap:8px; }
+  .fav-head h2 svg{ width:20px; height:20px; color:var(--amber); fill:currentColor; align-self:center; }
+  .fav-head h2 .fav-count{ color:var(--muted); font-size:15px; font-weight:500; font-variant-numeric:tabular-nums; }
+  .fav-head p{ margin:0; color:var(--faint); font-size:13px; }
+  ul.fav-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .fav-item{
+    display:flex; gap:6px; align-items:flex-start; height:100%;
+    background:var(--panel); border:1px solid #4a3d16; border-radius:var(--radius);
+    padding:14px 10px 14px 14px; transition:border-color .15s ease, background .15s ease;
+  }
+  .fav-item:hover{ border-color:#6b5510; background:var(--panel2); }
+  .fav-main{ display:block; flex:1; min-width:0; text-decoration:none; border-radius:8px; }
+  .fav-main:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(88,166,255,.35); }
+  .fav-repo{
+    display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:15px; font-weight:600; color:var(--blue); word-break:break-all; line-height:1.35;
+  }
+  .fav-repo .owner{ color:var(--muted); font-weight:400; }
+  .fav-desc{ display:block; margin:4px 0 8px; color:#c3cedb; font-size:14px; }
+  .fav-meta{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:13.5px; color:var(--amber); font-variant-numeric:tabular-nums; }
+  .fav-meta .exact{ color:var(--muted); }
+  .fav-meta .cat{ font-size:13px; }
+  @media (max-width:680px){ ul.fav-grid{ grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce){ .fav-item{ transition:none; } }
+
   /* 本周热门周榜 */
   .weekly{ margin:0 0 30px; }
   .weekly-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:0 2px 12px; }
@@ -45,12 +86,13 @@
   .weekly-head p{ margin:0; color:var(--faint); font-size:13px; }
   ol.weekly-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .w-item{
-    display:flex; gap:12px; align-items:flex-start; height:100%;
+    display:flex; gap:6px; align-items:flex-start; height:100%;
     background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
-    padding:14px; text-decoration:none; transition:border-color .15s ease, background .15s ease;
+    padding:14px 10px 14px 14px; transition:border-color .15s ease, background .15s ease;
   }
-  .w-item:hover,.w-item:focus-visible{ border-color:var(--line2); background:var(--panel2); outline:none; }
-  .w-item:focus-visible{ box-shadow:0 0 0 3px rgba(88,166,255,.35); }
+  .w-item:hover{ border-color:var(--line2); background:var(--panel2); }
+  .w-main{ display:flex; gap:12px; align-items:flex-start; flex:1; min-width:0; text-decoration:none; border-radius:8px; }
+  .w-main:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(88,166,255,.35); }
   .w-rank{
     flex:none; width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center;
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:15px; font-weight:700;
@@ -117,12 +159,13 @@
   /* 榜单 */
   ol.board{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
   .item{
-    display:flex; gap:14px; align-items:flex-start;
+    display:flex; gap:4px; align-items:flex-start;
     background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px; text-decoration:none; transition:border-color .15s ease, background .15s ease;
+    padding:16px 10px 16px 16px; transition:border-color .15s ease, background .15s ease;
   }
-  .item:hover,.item:focus-visible{ border-color:var(--line2); background:var(--panel2); outline:none; }
-  .item:focus-visible{ box-shadow:0 0 0 3px rgba(88,166,255,.35); }
+  .item:hover{ border-color:var(--line2); background:var(--panel2); }
+  .item-main{ display:flex; gap:14px; align-items:flex-start; flex:1; min-width:0; text-decoration:none; border-radius:8px; }
+  .item-main:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(88,166,255,.35); }
   .rank{
     flex:none; width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center;
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:17px; font-weight:700;
@@ -149,7 +192,8 @@
   .go{ flex:none; align-self:center; color:var(--faint); font-size:20px; line-height:1; }
   .item:hover .go{ color:var(--green); }
   @media (max-width:520px){
-    .item{ padding:14px 13px; gap:11px; }
+    .item{ padding:14px 6px 14px 13px; gap:2px; }
+    .item-main{ gap:11px; }
     .rank{ width:36px; height:36px; font-size:15px; border-radius:9px; }
     .repo{ font-size:15.5px; }
     .desc{ font-size:14.5px; }
@@ -185,7 +229,7 @@
 <main class="wrap">
   <p class="eyebrow">github trending picks</p>
   <h1>GitHub 好工具榜</h1>
-  <p class="lede">精选 GitHub 上 <strong>40 个 star 较高的好用工具和资源</strong>：学编程、找清单、装工具、用 AI、玩媒体、VPN 工具，还有本周热门周榜，一页看完。点任意一条，就能打开它在 GitHub 上的主页。</p>
+  <p class="lede">精选 GitHub 上 <strong>40 个 star 较高的好用工具和资源</strong>：学编程、找清单、装工具、用 AI、玩媒体、VPN 工具，还有本周热门周榜，一页看完。点任意一条，就能打开它在 GitHub 上的主页；点卡片右侧的星标可以收藏，收藏会单独显示在下方。</p>
 
   <div class="stats" aria-label="榜单概览">
     <div class="stat"><b>40</b><span>上榜项目</span></div>
@@ -193,22 +237,30 @@
     <div class="stat"><b>6 类</b><span>学习 · 清单 · 工具 · AI · 媒体 · VPN</span></div>
   </div>
 
+  <section class="favorites" id="favSection" hidden aria-label="我的收藏">
+    <div class="fav-head">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg>我的收藏 <span class="fav-count" id="favCount"></span></h2>
+      <p>仅保存在此浏览器本地，清除浏览器数据后会消失</p>
+    </div>
+    <ul class="fav-grid" id="favGrid"></ul>
+  </section>
+
   <section class="weekly" aria-label="本周热门周榜">
     <div class="weekly-head">
       <h2><span class="flame" aria-hidden="true">▲</span> 本周热门 · 数据查于 2026年12月22日</h2>
       <p>GitHub 本周趋势榜，按趋势顺序排列，不按总 star 数重排</p>
     </div>
     <ol class="weekly-grid">
-      <li><a class="w-item top1" href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener" aria-label="周榜第 1 名 Leonxlnx/cinetic，用代码做电影感发布视频和动效，由编程助手指挥完成，在 GitHub 打开"><span class="w-rank">1</span><span class="w-body"><span class="w-repo"><span class="owner">Leonxlnx / </span>cinetic</span><span class="w-desc">用代码做电影感发布视频和动效，由编程助手指挥完成。</span><span class="w-stars">★ <span class="exact">10,023</span></span></span></a></li>
-      <li><a class="w-item top2" href="https://github.com/openai/plugins" target="_blank" rel="noopener" aria-label="周榜第 2 名 openai/plugins，OpenAI 官方插件合集，在 GitHub 打开"><span class="w-rank">2</span><span class="w-body"><span class="w-repo"><span class="owner">openai / </span>plugins</span><span class="w-desc">OpenAI 官方插件合集。</span><span class="w-stars">★ <span class="exact">12,745</span></span></span></a></li>
-      <li><a class="w-item top3" href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener" aria-label="周榜第 3 名 shanraisshan/claude-code-best-practice，Claude Code 最佳实践，从 vibe coding 到智能体工程，在 GitHub 打开"><span class="w-rank">3</span><span class="w-body"><span class="w-repo"><span class="owner">shanraisshan / </span>claude-code-best-practice</span><span class="w-desc">Claude Code 最佳实践，从 vibe coding 到智能体工程。</span><span class="w-stars">★ <span class="exact">75,048</span></span></span></a></li>
-      <li><a class="w-item" href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener" aria-label="周榜第 4 名 deepseek-ai/3FS，DeepSeek 高性能分布式文件系统，面向 AI 训练与推理，在 GitHub 打开"><span class="w-rank">4</span><span class="w-body"><span class="w-repo"><span class="owner">deepseek-ai / </span>3FS</span><span class="w-desc">DeepSeek 高性能分布式文件系统，面向 AI 训练与推理。</span><span class="w-stars">★ <span class="exact">11,980</span></span></span></a></li>
-      <li><a class="w-item" href="https://github.com/danieldaeschle/rusty-teams" target="_blank" rel="noopener" aria-label="周榜第 5 名 danieldaeschle/rusty-teams，快速、原生的 Microsoft Teams 聊天客户端，在 GitHub 打开"><span class="w-rank">5</span><span class="w-body"><span class="w-repo"><span class="owner">danieldaeschle / </span>rusty-teams</span><span class="w-desc">快速、原生的 Microsoft Teams 聊天客户端。</span><span class="w-stars">★ <span class="exact">3,718</span></span></span></a></li>
-      <li><a class="w-item" href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener" aria-label="周榜第 6 名 Ray-lea/Argus，现代 Windows 任务管理器，用 Rust 构建，在 GitHub 打开"><span class="w-rank">6</span><span class="w-body"><span class="w-repo"><span class="owner">Ray-lea / </span>Argus</span><span class="w-desc">现代 Windows 任务管理器，用 Rust 构建。</span><span class="w-stars">★ <span class="exact">32,481</span></span></span></a></li>
-      <li><a class="w-item" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener" aria-label="周榜第 7 名 google-gemini/gemini-skills，Gemini API、SDK 与模型/智能体交互技能包，在 GitHub 打开"><span class="w-rank">7</span><span class="w-body"><span class="w-repo"><span class="owner">google-gemini / </span>gemini-skills</span><span class="w-desc">Gemini API、SDK 与模型/智能体交互技能包。</span><span class="w-stars">★ <span class="exact">7,707</span></span></span></a></li>
-      <li><a class="w-item" href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener" aria-label="周榜第 8 名 fastrepl/anarlog，开源、本地优先的 AI 会议笔记，注重隐私，在 GitHub 打开"><span class="w-rank">8</span><span class="w-body"><span class="w-repo"><span class="owner">fastrepl / </span>anarlog</span><span class="w-desc">开源、本地优先的 AI 会议笔记，注重隐私。</span><span class="w-stars">★ <span class="exact">13,025</span></span></span></a></li>
-      <li><a class="w-item" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener" aria-label="周榜第 9 名 mattpocock/skills，面向工程师的 AI 编程技能合集，在 GitHub 打开"><span class="w-rank">9</span><span class="w-body"><span class="w-repo"><span class="owner">mattpocock / </span>skills</span><span class="w-desc">面向工程师的 AI 编程技能合集。</span><span class="w-stars">★ <span class="exact">355,214</span></span></span></a></li>
-      <li><a class="w-item" href="https://github.com/commaai/openpilot" target="_blank" rel="noopener" aria-label="周榜第 10 名 commaai/openpilot，开源机器人操作系统，可升级 300 多款车型的驾驶辅助系统，在 GitHub 打开"><span class="w-rank">10</span><span class="w-body"><span class="w-repo"><span class="owner">commaai / </span>openpilot</span><span class="w-desc">开源机器人操作系统，可升级 300 多款车型的驾驶辅助系统。</span><span class="w-stars">★ <span class="exact">66,522</span></span></span></a></li>
+      <li class="w-item top1"><a class="w-main" href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener" aria-label="周榜第 1 名 Leonxlnx/cinetic，用代码做电影感发布视频和动效，由编程助手指挥完成，在 GitHub 打开"><span class="w-rank">1</span><span class="w-body"><span class="w-repo"><span class="owner">Leonxlnx / </span>cinetic</span><span class="w-desc">用代码做电影感发布视频和动效，由编程助手指挥完成。</span><span class="w-stars">★ <span class="exact">10,023</span></span></span></a><button class="fav-btn" type="button" data-fav="Leonxlnx/cinetic" aria-pressed="false" aria-label="收藏 Leonxlnx/cinetic" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
+      <li class="w-item top2"><a class="w-main" href="https://github.com/openai/plugins" target="_blank" rel="noopener" aria-label="周榜第 2 名 openai/plugins，OpenAI 官方插件合集，在 GitHub 打开"><span class="w-rank">2</span><span class="w-body"><span class="w-repo"><span class="owner">openai / </span>plugins</span><span class="w-desc">OpenAI 官方插件合集。</span><span class="w-stars">★ <span class="exact">12,745</span></span></span></a><button class="fav-btn" type="button" data-fav="openai/plugins" aria-pressed="false" aria-label="收藏 openai/plugins" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
+      <li class="w-item top3"><a class="w-main" href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener" aria-label="周榜第 3 名 shanraisshan/claude-code-best-practice，Claude Code 最佳实践，从 vibe coding 到智能体工程，在 GitHub 打开"><span class="w-rank">3</span><span class="w-body"><span class="w-repo"><span class="owner">shanraisshan / </span>claude-code-best-practice</span><span class="w-desc">Claude Code 最佳实践，从 vibe coding 到智能体工程。</span><span class="w-stars">★ <span class="exact">75,048</span></span></span></a><button class="fav-btn" type="button" data-fav="shanraisshan/claude-code-best-practice" aria-pressed="false" aria-label="收藏 shanraisshan/claude-code-best-practice" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
+      <li class="w-item"><a class="w-main" href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener" aria-label="周榜第 4 名 deepseek-ai/3FS，DeepSeek 高性能分布式文件系统，面向 AI 训练与推理，在 GitHub 打开"><span class="w-rank">4</span><span class="w-body"><span class="w-repo"><span class="owner">deepseek-ai / </span>3FS</span><span class="w-desc">DeepSeek 高性能分布式文件系统，面向 AI 训练与推理。</span><span class="w-stars">★ <span class="exact">11,980</span></span></span></a><button class="fav-btn" type="button" data-fav="deepseek-ai/3FS" aria-pressed="false" aria-label="收藏 deepseek-ai/3FS" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
+      <li class="w-item"><a class="w-main" href="https://github.com/danieldaeschle/rusty-teams" target="_blank" rel="noopener" aria-label="周榜第 5 名 danieldaeschle/rusty-teams，快速、原生的 Microsoft Teams 聊天客户端，在 GitHub 打开"><span class="w-rank">5</span><span class="w-body"><span class="w-repo"><span class="owner">danieldaeschle / </span>rusty-teams</span><span class="w-desc">快速、原生的 Microsoft Teams 聊天客户端。</span><span class="w-stars">★ <span class="exact">3,718</span></span></span></a><button class="fav-btn" type="button" data-fav="danieldaeschle/rusty-teams" aria-pressed="false" aria-label="收藏 danieldaeschle/rusty-teams" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
+      <li class="w-item"><a class="w-main" href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener" aria-label="周榜第 6 名 Ray-lea/Argus，现代 Windows 任务管理器，用 Rust 构建，在 GitHub 打开"><span class="w-rank">6</span><span class="w-body"><span class="w-repo"><span class="owner">Ray-lea / </span>Argus</span><span class="w-desc">现代 Windows 任务管理器，用 Rust 构建。</span><span class="w-stars">★ <span class="exact">32,481</span></span></span></a><button class="fav-btn" type="button" data-fav="Ray-lea/Argus" aria-pressed="false" aria-label="收藏 Ray-lea/Argus" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
+      <li class="w-item"><a class="w-main" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener" aria-label="周榜第 7 名 google-gemini/gemini-skills，Gemini API、SDK 与模型/智能体交互技能包，在 GitHub 打开"><span class="w-rank">7</span><span class="w-body"><span class="w-repo"><span class="owner">google-gemini / </span>gemini-skills</span><span class="w-desc">Gemini API、SDK 与模型/智能体交互技能包。</span><span class="w-stars">★ <span class="exact">7,707</span></span></span></a><button class="fav-btn" type="button" data-fav="google-gemini/gemini-skills" aria-pressed="false" aria-label="收藏 google-gemini/gemini-skills" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
+      <li class="w-item"><a class="w-main" href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener" aria-label="周榜第 8 名 fastrepl/anarlog，开源、本地优先的 AI 会议笔记，注重隐私，在 GitHub 打开"><span class="w-rank">8</span><span class="w-body"><span class="w-repo"><span class="owner">fastrepl / </span>anarlog</span><span class="w-desc">开源、本地优先的 AI 会议笔记，注重隐私。</span><span class="w-stars">★ <span class="exact">13,025</span></span></span></a><button class="fav-btn" type="button" data-fav="fastrepl/anarlog" aria-pressed="false" aria-label="收藏 fastrepl/anarlog" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
+      <li class="w-item"><a class="w-main" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener" aria-label="周榜第 9 名 mattpocock/skills，面向工程师的 AI 编程技能合集，在 GitHub 打开"><span class="w-rank">9</span><span class="w-body"><span class="w-repo"><span class="owner">mattpocock / </span>skills</span><span class="w-desc">面向工程师的 AI 编程技能合集。</span><span class="w-stars">★ <span class="exact">355,214</span></span></span></a><button class="fav-btn" type="button" data-fav="mattpocock/skills" aria-pressed="false" aria-label="收藏 mattpocock/skills" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
+      <li class="w-item"><a class="w-main" href="https://github.com/commaai/openpilot" target="_blank" rel="noopener" aria-label="周榜第 10 名 commaai/openpilot，开源机器人操作系统，可升级 300 多款车型的驾驶辅助系统，在 GitHub 打开"><span class="w-rank">10</span><span class="w-body"><span class="w-repo"><span class="owner">commaai / </span>openpilot</span><span class="w-desc">开源机器人操作系统，可升级 300 多款车型的驾驶辅助系统。</span><span class="w-stars">★ <span class="exact">66,522</span></span></span></a><button class="fav-btn" type="button" data-fav="commaai/openpilot" aria-pressed="false" aria-label="收藏 commaai/openpilot" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg></button></li>
     </ol>
   </section>
 
@@ -311,6 +363,100 @@
     { owner:"OpenVPN", repo:"openvpn", stars:15022, cat:"VPN 工具", dot:"vpn", desc:"经典开源 VPN。" }
   ];
 
+  /* 收藏：只存浏览器本地 localStorage，不上传 */
+  var FAV_KEY = "github-good-tools-favorites-v1";
+  var favStarSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45l-5.81 3.05L7.3 14.03 2.6 9.45l6.5-.95z"/></svg>';
+
+  function loadFavorites(){
+    try {
+      var raw = window.localStorage.getItem(FAV_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      var seen = {}, out = [];
+      arr.forEach(function(id){
+        if (typeof id === "string" && id && !seen[id]) { seen[id] = true; out.push(id); }
+      });
+      return out;
+    } catch (e) { return []; }
+  }
+  function saveFavorites(){
+    try { window.localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); } catch (e) {}
+  }
+  var favorites = loadFavorites();
+
+  /* 收藏目录：主榜 40 个 + 本周热门（周榜独有项目也能收藏） */
+  var CATALOG = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".w-item"), function(li){
+    var a = li.querySelector(".w-main");
+    if (!a) return;
+    var id = a.getAttribute("href").replace("https://github.com/", "");
+    var parts = id.split("/");
+    var descEl = li.querySelector(".w-desc");
+    var starsEl = li.querySelector(".w-stars .exact");
+    CATALOG[id] = {
+      owner: parts[0], repo: parts.slice(1).join("/"),
+      desc: descEl ? descEl.textContent : "",
+      stars: starsEl ? parseInt(starsEl.textContent.replace(/[^0-9]/g, ""), 10) || 0 : 0,
+      cat: "本周热门", dot: ""
+    };
+  });
+  DATA.forEach(function(item){
+    CATALOG[item.owner + "/" + item.repo] = item;
+  });
+  favorites = favorites.filter(function(id){ return !!CATALOG[id]; });
+
+  function isFav(id){ return favorites.indexOf(id) !== -1; }
+
+  function syncFavButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"), function(btn){
+      var id = btn.getAttribute("data-fav");
+      var on = isFav(id);
+      btn.classList.toggle("is-fav", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", (on ? "取消收藏 " : "收藏 ") + id);
+      btn.setAttribute("title", on ? "取消收藏" : "收藏");
+    });
+  }
+
+  function renderFavorites(){
+    var section = document.getElementById("favSection");
+    var grid = document.getElementById("favGrid");
+    document.getElementById("favCount").textContent = favorites.length ? "（" + favorites.length + "）" : "";
+    section.hidden = favorites.length === 0;
+    grid.innerHTML = favorites.map(function(id){
+      var item = CATALOG[id];
+      var catHtml = item.dot
+        ? '<span class="cat"><span class="dot ' + item.dot + '"></span>' + esc(item.cat) + '</span>'
+        : '<span class="cat">' + esc(item.cat) + '</span>';
+      return '<li class="fav-item">' +
+        '<a class="fav-main" href="https://github.com/' + esc(item.owner) + "/" + esc(item.repo) + '" target="_blank" rel="noopener" aria-label="收藏 ' + esc(id) + "，" + esc(item.desc) + '，在 GitHub 打开">' +
+          '<span class="fav-repo"><span class="owner">' + esc(item.owner) + " / </span>" + esc(item.repo) + '</span>' +
+          '<span class="fav-desc">' + esc(item.desc) + '</span>' +
+          '<span class="fav-meta"><span>★ ' + wan(item.stars) + ' <span class="exact">(' + fmt(item.stars) + ')</span></span>' + catHtml + '</span>' +
+        '</a>' +
+        '<button class="fav-btn is-fav" type="button" data-fav="' + esc(id) + '" aria-pressed="true" aria-label="取消收藏 ' + esc(id) + '" title="取消收藏">' + favStarSvg + '</button>' +
+      '</li>';
+    }).join("");
+  }
+
+  function toggleFavorite(id){
+    if (isFav(id)) {
+      favorites = favorites.filter(function(x){ return x !== id; });
+    } else {
+      favorites.unshift(id);
+    }
+    saveFavorites();
+    renderFavorites();
+    syncFavButtons();
+  }
+
+  document.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-fav]") : null;
+    if (!btn) return;
+    ev.preventDefault();
+    toggleFavorite(btn.getAttribute("data-fav"));
+  });
+
   var MAX = DATA[0].stars;
   var board = document.getElementById("board");
   var empty = document.getElementById("empty");
@@ -338,8 +484,10 @@
       var rank = i + 1;
       var topCls = rank <= 3 ? " top" + rank : "";
       var pct = Math.max(4, Math.round(item.stars / MAX * 100));
+      var favId = item.owner + "/" + item.repo;
+      var favOn = isFav(favId);
       rows.push(
-        '<li><a class="item' + topCls + '" href="https://github.com/' + esc(item.owner) + "/" + esc(item.repo) + '" target="_blank" rel="noopener" aria-label="第 ' + rank + ' 名 ' + esc(item.owner) + "/" + esc(item.repo) + "，" + esc(item.desc) + '，在 GitHub 打开">' +
+        '<li class="item' + topCls + '"><a class="item-main" href="https://github.com/' + esc(item.owner) + "/" + esc(item.repo) + '" target="_blank" rel="noopener" aria-label="第 ' + rank + ' 名 ' + esc(item.owner) + "/" + esc(item.repo) + "，" + esc(item.desc) + '，在 GitHub 打开">' +
           '<span class="rank">' + rank + '</span>' +
           '<span class="body">' +
             '<span class="repo"><span class="owner">' + esc(item.owner) + " / </span>" + esc(item.repo) + '</span>' +
@@ -351,7 +499,9 @@
             '</span>' +
           '</span>' +
           '<span class="go" aria-hidden="true">›</span>' +
-        '</a></li>'
+        '</a>' +
+        '<button class="fav-btn' + (favOn ? " is-fav" : "") + '" type="button" data-fav="' + esc(favId) + '" aria-pressed="' + (favOn ? "true" : "false") + '" aria-label="' + (favOn ? "取消收藏 " : "收藏 ") + esc(favId) + '" title="' + (favOn ? "取消收藏" : "收藏") + '">' + favStarSvg + '</button>' +
+        '</li>'
       );
     });
     board.innerHTML = rows.join("");
@@ -377,7 +527,9 @@
     render();
   });
 
+  renderFavorites();
   render();
+  syncFavButtons();
 </script>
 </body>
 </html>
